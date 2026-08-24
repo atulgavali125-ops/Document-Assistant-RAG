@@ -1,6 +1,7 @@
 import os
 import shutil
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 import config
 import uvicorn
@@ -45,6 +46,14 @@ async def process_query(request: QueryRequest):
         rephrased_query=result["rephrased_query"],
         response=result["response"]
     )
+
+@app.post("/query_stream/")
+async def process_query_stream(request: QueryRequest):
+    return StreamingResponse(
+        backend.stream_rag_pipeline(request.user_id, request.query),
+        media_type="application/x-ndjson"
+    )
+
 
 @app.get("/history/{user_id}")
 async def get_history(user_id: str):

@@ -7,7 +7,10 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 import config
+from dotenv import load_dotenv
 
+load_dotenv()
+logging.getLogger("faiss.loader").setLevel(logging.WARNING)
 # --- Configure Logging ---
 logging.basicConfig(
     level=logging.INFO,
@@ -17,6 +20,7 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger("DocIngestion")
+
 
 # Global reference for memory caching
 _EMBEDDING_MODEL: Optional[HuggingFaceEmbeddings] = None
@@ -36,7 +40,7 @@ def get_embedding_model() -> HuggingFaceEmbeddings:
         logger.info("Initializing HuggingFace Embedding Model...")
         _EMBEDDING_MODEL = HuggingFaceEmbeddings(
             model_name=config.EMBEDDING_MODEL_NAME,
-            model_kwargs={"device": "cpu"}
+            model_kwargs={"device": "cpu", }
         )
         logger.info("Embedding model loaded successfully.")
     return _EMBEDDING_MODEL

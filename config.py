@@ -13,5 +13,7 @@ REDIS_URL = f"redis://{REDIS_HOST}:{REDIS_PORT}"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 
+HF_TOKEN = os.getenv("HUGGINGFACEHUB_API_TOKEN", "")
+
 os.makedirs(LOCAL_STORAGE_DIR, exist_ok=True)
 os.makedirs(FAISS_INDEX_DIR, exist_ok=True)
