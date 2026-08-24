@@ -1,0 +1,32 @@
+# Python Virtual Environments
+myenv/
+venv/
+env/
+ENV/
+.venv/
+
+# Environment Variables & Secrets
+.env
+
+# Storage & Vector Databases (Keep code lightweight)
+storage/
+storage/pdfs/*
+storage/faiss_index/*
+!storage/pdfs/.gitkeep
+!storage/faiss_index/.gitkeep
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
